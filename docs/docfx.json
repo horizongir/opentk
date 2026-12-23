@@ -1,68 +1,60 @@
 {
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
   "metadata": [
     {
       "src": [
         {
-          "files": [
-            "OpenTK/OpenTK.csproj",
-            "OpenTK.GLControl/*.csproj"
-          ],
-          "src": "../src"
+          "src": "../artifacts/docs/packages/",
+          "files": "*/lib/net20/*.dll"
         }
       ],
-      "dest": "api",
-      "disableGitFeatures": false,
-      "disableDefaultFilter": false
+      "output": "../artifacts/docs/api/",
+      "enumSortOrder": "declaringOrder",
+      "includeExplicitInterfaceImplementations": true,
+      "filter": "filter.yml"
     }
   ],
   "build": {
     "content": [
       {
         "files": [
-          "api/**.yml"
+          "*.md",
+          "toc.yml"
         ]
       },
       {
-        "files": [
-          "toc.yml",
-          "*.md"
-        ]
+        "src": "../artifacts/docs/api/",
+        "dest": "api",
+        "files": "**/*.yml"
       }
     ],
     "resource": [
       {
         "files": [
           "logo.svg",
-          "favicon.ico",
-          "images/**"
+          "favicon.ico"
         ]
       }
     ],
-    "overwrite": [
-      {
-        "files": [
-          "apidoc/**.md"
-        ],
-        "exclude": [
-          "obj/**",
-          "_site/**"
-        ]
-      }
-    ],
-    "dest": "_site",
-    "globalMetadata": { "_disableContribution": true },
-    "globalMetadataFiles": [],
-    "fileMetadataFiles": [],
+    "output": "../artifacts/docs/site/",
     "template": [
       "default",
-      "templates/html"
+      "modern"
     ],
-    "postProcessors": [],
-    "markdownEngineName": "markdig",
-    "xrefService": [ "https://xref.docs.microsoft.com/query?uid={uid}" ],
-    "noLangKeyword": false,
-    "keepFileLink": false,
-    "cleanupCacheHistory": false,
-    "disableGitFeatures": false
+    "sitemap": {
+      "baseUrl": "https://horizongir.github.io/opentk"
+    },
+    "globalMetadata": {
+      "_appName": "OpenTK",
+      "_appTitle": "OpenTK",
+      "_enableSearch": true,
+      "_disableContribution": true
+    },
+    "markdownEngineProperties": {
+      "markdigExtensions": [
+        "attributes",
+        "customcontainers"
+      ]
+    }
   }
 }

@@ -1,0 +1,7 @@
+apiRules:
+- exclude:
+    uidRegex: \.(Invoke|BeginInvoke|EndInvoke)(\(.*\))?$
+    type: Member
+- exclude:
+    uidRegex: \.#ctor\(System\.Object,System\.IntPtr\)$
+    type: Member

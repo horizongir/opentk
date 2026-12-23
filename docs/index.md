@@ -1,4 +1,4 @@
-### OpenTK
+# OpenTK
 
 > [!Warning]
 > This reference documentation is for OpenTK 3.x **ONLY**. Please visit the official [OpentTK](https://opentk.net/) website for the most up-to-date information about everything OpenTK.
