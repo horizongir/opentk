@@ -1,3 +1,6 @@
+---
+_appTitle: ""
+---
 # OpenTK
 
 > [!Warning]
