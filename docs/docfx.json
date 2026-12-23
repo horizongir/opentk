@@ -10,7 +10,6 @@
       ],
       "output": "../artifacts/docs/api/",
       "enumSortOrder": "declaringOrder",
-      "includeExplicitInterfaceImplementations": true,
       "filter": "filter.yml"
     }
   ],
